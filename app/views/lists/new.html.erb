@@ -1,0 +1,12 @@
+<h1>Create a new list</h1>
+
+<%= simple_form_for @list do |f| %>
+  <%= f.input :name,
+              placeholder: "Enter a name for your list",
+              input_html: { class: "form-control" } %>
+
+  <div class="form-actions mt-3">
+    <%= f.button :submit, "Create List", class: "btn btn-primary" %>
+    <%= link_to "Cancel", lists_path, class: "btn btn-secondary ms-2" %>
+  </div>
+<% end %>

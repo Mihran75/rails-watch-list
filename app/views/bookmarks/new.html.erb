@@ -1,0 +1,18 @@
+<h1>Add a movie to "<%= @list.name %>"</h1>
+
+<%= simple_form_for [@list, @bookmark] do |f| %>
+  <%= f.association :movie,
+                    collection: Movie.all,
+                    prompt: "Select a movie",
+                    input_html: { class: "form-select" } %>
+
+  <%= f.input :comment,
+              as: :text,
+              placeholder: "Enter your comment about this movie (minimum 6 characters)",
+              input_html: { rows: 3, class: "form-control" } %>
+
+  <div class="form-actions mt-3">
+    <%= f.button :submit, "Add Movie", class: "btn btn-primary" %>
+    <%= link_to "Cancel", list_path(@list), class: "btn btn-secondary ms-2" %>
+  </div>
+<% end %>
